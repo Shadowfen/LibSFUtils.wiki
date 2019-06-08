@@ -12,9 +12,9 @@ d(SF.bool2str(true))
 
 Convenience color tables Defines values for : junk, normal, fine, superior, epic, legendary as well as some other colors that I commonly use
 
-LibSFUtils.colors - master table of colors in both hex and rgb 
-LibSFUtils.hex - an alias table for just the hex color values 
-LibSFUtils.rgb - an alias table for just the rgb color values
+`LibSFUtils.colors` - master table of colors in both hex and rgb <br>
+`LibSFUtils.hex` - an alias table for just the hex color values <br>
+`LibSFUtils.rgb` - an alias table for just the rgb color values <br>
 
 ## Strings
 
