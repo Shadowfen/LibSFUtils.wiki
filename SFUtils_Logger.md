@@ -26,8 +26,8 @@ Recommend that you create a specific logger function using [SafeLoggerFunction()
 instead of using this function.
 
 # The Logger Object
-The logger object which is created by the above functions is based on the LibDebugLogger object. It has the normal functions: Create, SetEnabled, Error, Warn, Info, and Debug functions expected for a LibDebugLogger instance. It also has addition functions: SetDebug, and origDebug.
+The logger object which is created by the above functions is based on the LibDebugLogger object. It has the normal functions: **Create**, **SetEnabled**, **Error**, **Warn**, **Info**, and **Debug** functions expected for a LibDebugLogger instance. It also has addition functions: **SetDebug**, and **origDebug**.
 
-The SetDebug() allows you to turn on or off the writing of DEBUG messages to the logger.
+The **SetDebug()** allows you to turn on or off the writing of DEBUG messages to the logger.
 
-The origDebug saves the original Debug() function for when DEBUG is turned off and the :Debug() function gets replaced with a function that does nothing. When SetDebug(true) is executed (allowing the writing of DEBUG messages), then the origDebug function gets copied back to the :Debug() function.
+The **origDebug** saves the original **Debug()** function for when DEBUG is turned off and the **:Debug()** function gets replaced with a function that does nothing. When **SetDebug(true)** is executed (allowing the writing of DEBUG messages), then the **origDebug** function gets copied back to the **:Debug()** function.
