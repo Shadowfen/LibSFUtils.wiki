@@ -46,7 +46,7 @@ into separate files (strings.lua for the default, de.lua, zh.lua, etc) and then 
 language lua file (strings.lua), and $(language).lua in your addon manifest. This way you can only
 load the strings for two languages (at most) instead of all of them you have available.
 
-## SafeAddString(stringId, stringValue, stringVersion)
+## SafeAddString()
 
 **function sfutil.SafeAddString(stringId, stringValue, stringVersion)**
 
