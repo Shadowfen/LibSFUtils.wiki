@@ -1,7 +1,8 @@
 Guild helper functions
 
 ## SafeGetGuildName(index)
-function sfutil.SafeGetGuildName(index)
+**function sfutil.SafeGetGuildName(index)**
+
     where index is 1..5
 
  returns: guild name, guild Id
