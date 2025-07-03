@@ -1,6 +1,8 @@
 Logging-related functions
 
-## sfutil.SafeLoggerFunction(namespace, loggervar, addonname)
+## SafeLoggerFunction()
+
+**sfutil.SafeLoggerFunction(namespace, loggervar, addonname)**
 
 Returns a function to return a logger object (creating it if necessary first).
 If a logger gets created, it will be enabled by default.
