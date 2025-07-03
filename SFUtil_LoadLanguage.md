@@ -1,5 +1,3 @@
-## Localization
-
 ## LoadLanguage()
 `function LibSFUtils.LoadLanguage(localization_strings, defaultLang) `<br>
 Add strings to the string table for the client language (or the default language if the client language did not have strings defined for it). The localization_strings parameter is a table of tables of localization strings, and defaultLang defaults to "en" if not provided.
