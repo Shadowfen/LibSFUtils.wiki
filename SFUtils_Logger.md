@@ -17,5 +17,5 @@ the preliminary checking is done only before the function is created - not every
 ## function sfutil.SafeLogger(namespace, loggervar, addonname)
 Returns a logger object (creating it if necessary first)
 
-Recommend that you create a specific logger function using ## sfutil.SafeLoggerFunction(namespace, loggervar, addonname)
+Recommend that you create a specific logger function using [SafeLoggerFunction()](https://github.com/Shadowfen/LibSFUtils/wiki/SFUtils_Logger#sfutilsafeloggerfunctionnamespace-loggervar-addonname)
 instead of using this function.
