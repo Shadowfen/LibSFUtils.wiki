@@ -46,3 +46,21 @@ or you can split the definitions of <br>
 into separate files (strings.lua for the default, de.lua, zh.lua, etc) and then include your default 
 language lua file (strings.lua), and $(language).lua in your addon manifest. This way you can only
 load the strings for two languages (at most) instead of all of them you have available.
+
+## SafeAddString(stringId, stringValue, stringVersion)
+
+**function sfutil.SafeAddString(stringId, stringValue, stringVersion)**
+
+This enhanced version of ESO's SafeAddString() will create the
+string if it does not already exist (new behaviour) and overwrite
+the string if it does exist and is not an older version (original
+behaviour).
+
+* in the first use case, stringId is a "string" type
+* in the second use case, stringId is a "number" type (the actual ID)
+* a third use case allows using SafeAddString to overwrite an existing
+  string definition with the "name" of the id passed in vs the numeric id
+
+Note that based on testing of the 100026 version of ZOS's SafeAddString(),
+it does NOT properly enforce version protection.
+
