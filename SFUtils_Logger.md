@@ -11,5 +11,5 @@ If a logger gets created, it will be enabled by default.
     loggervar =  the name of the logger instance to use.
     addonname =  the name of the addon this logger object is associated with.
 
-    The function returned by this function runs quicker than sfutil.SafeLogger() because
-    the preliminary checking is done only before the function is created - not every time it runs.
+The function returned by this function runs quicker than sfutil.SafeLogger() because
+the preliminary checking is done only before the function is created - not every time it runs.
