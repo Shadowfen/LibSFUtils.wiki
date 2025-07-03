@@ -13,3 +13,9 @@ If a logger gets created, it will be enabled by default.
 
 The function returned by this function runs quicker than sfutil.SafeLogger() because
 the preliminary checking is done only before the function is created - not every time it runs.
+
+## function sfutil.SafeLogger(namespace, loggervar, addonname)
+Returns a logger object (creating it if necessary first)
+
+Recommend that you create a specific logger function using ## sfutil.SafeLoggerFunction(namespace, loggervar, addonname)
+instead of using this function.
