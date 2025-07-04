@@ -1,4 +1,4 @@
-## Convenience Color Tables
+# Convenience Color Tables
 
 Defines values for : junk, normal, fine, superior, epic, legendary as well as some other colors that I commonly use
 
