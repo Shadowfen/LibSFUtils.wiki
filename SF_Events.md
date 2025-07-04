@@ -26,8 +26,6 @@ parameters for it.  (Note that filters are not tracked.)
 
 Add an updating event to register for this addon, with the appropriate
 parameters for it.
-* RegisterForUpdate(*string* _name_, *integer* _minInterval_, *function* _callback_)
-* _Returns:_ *bool* _ret_
 
 ## EvtMgr:unregEvt()
 **function sfutil.EvtMgr:unregEvt(event)**
