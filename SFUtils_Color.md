@@ -35,7 +35,7 @@ Convert a colour from "|cABCDEF" form to [0,1] RGB form and return them in a tab
 
 # The SF_Color Object
 
-## SF_Color:New(pr, pg, pb, pa)
+## SF_Color:New()
 **function SF_Color:New(pr, pg, pb, pa)**
 
 Create a color object.<br>
@@ -46,7 +46,7 @@ This is a storage container for:
 Why not use the already existing ZO_ColorDef? The intention is to have an object
 which does not do as much calculation behind the scenes with every use - with the
 intention of optimizing speed at the expense of a little extra memory.
-The capability to convert between one and the other is provided.
+The capability to convert between SF_Color and ZO_ColorDef is provided.
 
 Parameters options:
 * pr, pg, pb, pa - The RGB floats between 0-1.
@@ -55,6 +55,62 @@ Parameters options:
 * pr - The hex value (8-character string aarrggbb) to set the color to.
 * pr - Another SF_Color object to copy values from.
 * pr - A ZO_ColorDef to copy/calculate values from.
+
+## SF_Color:UnpackRGB()
+**function SF_Color:UnpackRGB()**
+Returns the color values r, g, b (in that order): color values are in [0,1]
+
+## SF_Color:UnpackRGBA()
+**function SF_Color:UnpackRGBA()**
+Returns the color values r, g, b, a (in that order): color values are in [0,1]
+
+## SF_Color:SetAlpha
+**function SF_Color:SetAlpha(a)**
+
+## SF_Color:SetColor()
+**function SF_Color:SetColor(r, g, b, a)**
+Set a color object to a particular color value. 
+
+Parameters:
+* pr, pg, pb, pa - The RGB floats between 0-1. Missing (nil) rgba values will be set to 1.
+* pr - The hex value (6-character string) to set the color to.
+* pr - Another SF_Color object to copy values from.
+* pr - A ZOS ZO_ColorDef to copy/calculate values from.
+
+## SF_Color:ToZO_ColorDef()
+**function SF_Color:ToZO_ColorDef()**
+Create a ZO_ColorDef object with the same color values as are in the SF_Color object.
+
+Returns a ZO_ColorDef object.
+
+## SF_Color:Colorize()
+**function SF_Color:Colorize(text)**
+Add the colorizing markup to a string of text for display
+
+Parameter:
+* text - string text to be colorized, or
+* text - number to use GetString() on to get text to color
+
+Return:
+* string - colorized text
+
+## SF_Color:IsEqual()
+**function SF_Color:IsEqual(other)**
+Determine if the color values are equivalent (even if the structures are not).
+Parameter:
+* other - a ZO_ColorDef object, or
+* other - a SF_Color object
+
+## SF_Color:Clone()
+**function SF_Color:Clone()**
+Create another SF_Color instance that as the same color values as this one.
+
+## SF_Color:ToHex()
+**function SF_Color:ToHex()**
+
+
+
+
 
 
 
