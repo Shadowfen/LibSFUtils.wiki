@@ -8,14 +8,6 @@ and then use the variables and functions defined in here with your local variabl
 d(SF.bool2str(true))
 ```
 
-## Colors
-
-Convenience color tables Defines values for : junk, normal, fine, superior, epic, legendary as well as some other colors that I commonly use
-
-`LibSFUtils.colors` - master table of colors in both hex and rgb <br>
-`LibSFUtils.hex` - an alias table for just the hex color values <br>
-`LibSFUtils.rgb` - an alias table for just the rgb color values <br>
-
 ## Strings
 
 `function LibSFUtils.str(...) `<br>
