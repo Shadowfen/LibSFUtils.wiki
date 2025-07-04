@@ -1,6 +1,6 @@
-## Color Tables
+## Convenience Color Tables
 
-Convenience color tables Defines values for : junk, normal, fine, superior, epic, legendary as well as some other colors that I commonly use
+Defines values for : junk, normal, fine, superior, epic, legendary as well as some other colors that I commonly use
 
 `LibSFUtils.colors` - master table of colors in both hex and rgb <br>
 `LibSFUtils.hex` - an alias table for just the hex color values <br>
