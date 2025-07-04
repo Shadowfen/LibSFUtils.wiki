@@ -33,8 +33,8 @@ as it can convert from a variety of hex string formats for colors:<br>
 |crrggbb, aarrggbb, and rrggbb
 
 ## ConvertHexToRGBAPacked()
-
 **function sfutil.ConvertHexToRGBAPacked(colourString)**
+
 Convert a colour from "|cABCDEF" form to [0,1] RGB form and return them in a table.
 
 # The SF_Color Object
