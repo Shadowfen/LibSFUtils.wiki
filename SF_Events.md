@@ -4,8 +4,10 @@ The instance of the class is created with the addon name, which is used to regis
 
 If you need to have multiple registrations of the same event (which need different names), then create multiple instances of EvtMgr, each with a different name.
 
-## EvtMgr:New(addonName)
+## EvtMgr:New()
 **function sfutil.EvtMgr:New(addonName)**
+
+Create an instance of an EvtMgr.
 
 ## EvtMgr:registerEvt()
 **function sfutil.EvtMgr:registerEvt(event, ...)**
