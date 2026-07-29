@@ -48,7 +48,7 @@ load the strings for two languages (at most) instead of all of them you have ava
 
 ## SafeAddString()
 
-**function sfutil.SafeAddString(stringId, stringValue, stringVersion)**
+`function sfutil.SafeAddString(stringId, stringValue, stringVersion)`
 
 This enhanced version of ESO's SafeAddString() will create the
 string if it does not already exist (new behaviour) and overwrite
