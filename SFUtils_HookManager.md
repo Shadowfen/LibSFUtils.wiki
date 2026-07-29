@@ -18,7 +18,7 @@
 
 ---
 
-## Installationlua
+## Installation
 ```lua
 -- Assuming LibSFUtils is already loaded
 local HookManager = LibSFUtils.HookManager
