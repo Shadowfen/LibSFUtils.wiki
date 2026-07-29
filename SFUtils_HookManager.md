@@ -19,12 +19,16 @@
 ---
 
 ## Installationlua
+```lua
 -- Assuming LibSFUtils is already loaded
 local HookManager = LibSFUtils.HookManager
 -- Or using the global SF reference (common in ESO addons)
 local HookManager = SF.HookManager
+```
 
-## Quick Start-- Create a new HookManager instance
+## Quick Start
+```lua
+-- Create a new HookManager instance
 local myHooks = HookManager:New("MyAddon_Hooks")
 
 -- Register a pre-hook
@@ -42,9 +46,10 @@ myHooks:enable(mailHook.id)
 -- On addon unload
 myHooks:disableAll()  -- Pause all hooks
 myHooks:disableAll()  -- Clean up
-
+```
 ## Instance Creation
-Constructor
+### Constructor
+```lua
 local manager = HookManager:New(baseName)
 ParameterTypeDefaultDescriptionbaseNamestring"HookManager"Prefix for generating unique hook IDs
 Returns: New HookManager instance with internal state:{
@@ -52,15 +57,29 @@ Returns: New HookManager instance with internal state:{
     cnt = 1,                 -- Auto-incrementing counter
     hooks = {}               -- Internal registry (id → hook table)
 }
-Example:-- Different base names allow multiple managers in same addon
+```
+Example:
+```lua
+-- Different base names allow multiple managers in same addon
 local combatHooks = HookManager:New("CombatModule")
 local uiHooks = HookManager:New("UI_Module")
+```
 ## Hook Registration Methods
 All registration methods return a hook table object that represents the registered hook. All hooks are created with enabled = true by default.
-###Pre-Hook
-Runs before the original function. Returning true from the callback cancels the original function execution.local hookObj = manager:PreHook(target, method, fn)ParameterTypeDescriptiontargettableObject containing the method (e.g., MAIL_INBOX, _G)methodstringMethod name (case-sensitive)fnfunctionCallback function (signature matches original)
+### Pre-Hook
+Runs before the original function. Returning true from the callback cancels the original function execution.
+```lua
+local hookObj = manager:PreHook(target, method, fn)
+```
+Parameter|Type|Description
+target|table|Object containing the method (e.g., MAIL_INBOX, _G)
+method|string|Method name (case-sensitive)
+fn|function|Callback function (signature matches original)
+
 Returns: Hook table or nil if ID collision detected.
-Usage Example:local validateHook = myHooks:PreHook(MAIL_INBOX, "SendMail", function(self, ...)
+Usage Example:
+```lua
+local validateHook = myHooks:PreHook(MAIL_INBOX, "SendMail", function(self, ...)
     -- Validate mail before sending
     local subject = ...
     if #subject > 50 then
@@ -69,6 +88,7 @@ Usage Example:local validateHook = myHooks:PreHook(MAIL_INBOX, "SendMail", funct
     end
     return false  -- Allow original to run
 end)
+```
 ### Post-Hook
 Runs after the original function. The callback's return value is ignored (cannot cancel the original).
 ```lua
@@ -86,9 +106,13 @@ Uses SecurePostHook for combat/security-critical functions. Errors in the callba
 ```lua
 local hookObj = manager:SecurePostHook(target, method, fn)
 ```
-ParameterTypeDescriptiontargettableObject containing the method (e.g., COMBAT)methodstringMethod name (case-sensitive)fn
-functionCallback function
+Parameter|Type|Description
+target|table|Object containing the method (e.g., COMBAT)
+method|string|Method name (case-sensitive)
+fn|function|Callback function
+
 Important: Secure hooks cannot be cancelled and use safeCall10 for error handling.
+
 Usage Example:
 ```lua
 local combatHook = myHooks:SecurePostHook(_G, "CastAbility", function(...)
@@ -96,11 +120,19 @@ local combatHook = myHooks:SecurePostHook(_G, "CastAbility", function(...)
     LogAbilityUsed(...)
 end)
 ```
-##Hook Table Properties
+## Hook Table Properties
 The object returned by registration methods contains:
-PropertyTypeDescriptionidstringUnique identifier (e.g., "MyAddon_Hooks_1")targettableThe object that owns the methodmethodstringMethod name (case-sensitive)fnfunctionOriginal callback functionkindstringHook type ("pre", "post", or "secure")enabledbooleanWhether hook is currently active
-Metatable: Hook objects inherit from HookManager, allowing method calls:-- You can call manager methods passing the hook table directly
+Property|Type|Description
+id|string|Unique identifier (e.g., "MyAddon_Hooks_1")
+target|table|The object that owns the method
+method|string|Method name (case-sensitive)
+fn|function|Original callback function
+kind|string|Hook type ("pre", "post", or "secure")
+enabled|boolean|Whether hook is currently active
+
+Metatable: Hook objects inherit from HookManager, allowing method calls:
 ```lua
+-- You can call manager methods passing the hook table directly
 -- (though typically you'll use the id)
 local hook = myHooks:PreHook(...)
 d(hook.id)           -- "MyAddon_Hooks_1"
@@ -110,7 +142,13 @@ d(hook.method)       -- "SendMail" (string)
 ```
 ## Hook Management Methods
 Individual Hook Control
-MethodDescriptionmanager:get(id)Retrieve hook table by ID (returns nil if not found)manager:enable(id)Activate specific hookmanager:disable(id)Deactivate specific hook (callback skipped, but registered)manager:toggle(id)Flip hook state (active ↔ inactive)manager:remove(id)Completely remove hook from registry
+Method|Description
+manager:get(id)|Retrieve hook table by ID (returns nil if not found)
+manager:enable(id)|Activate specific hook
+manager:disable(id)|Deactivate specific hook (callback skipped, but registered)
+manager:toggle(id)|Flip hook state (active ↔ inactive)
+manager:remove(id)|Completely remove hook from registry
+
 Examples:
 ```lua
 -- Get hook info
@@ -125,7 +163,7 @@ myHooks:toggle(logHook.id)
 -- Remove hook permanently
 myHooks:remove(logHook.id)
 ```
-##Batch Control
+## Batch Control
 Method|Description
 -- | --
 manager:enableAll()|Activate all registered hooks
@@ -214,7 +252,7 @@ EVENT_MANAGER:RegisterForEvent(
     OnAddonUnload
 )
 ```
-##Debugging & Inspection
+## Debugging & Inspection
 While there's no built-in describeAll method in the current implementation, you can add debugging utilities:
 ```lua
 -- Add to your addon code
@@ -258,7 +296,7 @@ myHooks:toggle(inventoryHookId)
 * Mix hook types (pre/post/secure) without understanding behavior differences
 
 
-##Limitations & Known Issues
+## Limitations & Known Issues
 Issue|Workaround
 -- | --
 Hook IDs must be unique per manager|Use different base names for separate managers
@@ -266,14 +304,15 @@ Hooks remain registered even when disabled|Use remove(id) if you need to truly u
 No built-in hook description/debug output|Add your own inspection utility (see above)
 Cannot retrieve original function (only callback)|Store original function reference separately if needed
 
-##API Reference Summary
-###Class Methods
+## API Reference Summary
+### Class Methods
 Signature|Purpose
 HookManager:New(baseName?)|Create new instance
 manager:PreHook(target, method, fn)|Register pre-hook
 manager:PostHook(target, method, fn)|Register post-hook
 manager:SecurePostHook(target, method, fn)|Register secure hook
-###Instance Methods
+
+### Instance Methods
 Signature|Purpose
 manager:get(id)|Get hook by ID
 manager:enable(id)|Activate hook
@@ -293,7 +332,7 @@ fn|function|Read-only
 kind|string|Read-only
 enabled|boolean|Read/Write
 
-##Related Resources
+## Related Resources
 
 Full LibSFUtils Documentation - Complete library reference
 ESO API Reference - Official ESO addon documentation
