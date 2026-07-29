@@ -71,6 +71,7 @@ Runs before the original function. Returning true from the callback cancels the 
 ```lua
 local hookObj = manager:PreHook(target, method, fn)
 ```
+
 Parameter|Type|Description
 target|table|Object containing the method (e.g., MAIL_INBOX, _G)
 method|string|Method name (case-sensitive)
@@ -94,7 +95,12 @@ Runs after the original function. The callback's return value is ignored (cannot
 ```lua
 local hookObj = manager:PostHook(target, method, fn)
 ```
-ParameterTypeDescriptiontargettableObject containing the methodmethodstringMethod name (case-sensitive)fnfunctionCallback function
+
+Parameter|Type|Description
+target|table|Object containing the method
+method|string|Method name (case-sensitive)
+fn|function|Callback function
+
 Usage Example:
 ```lua
 local logHook = myHooks:PostHook(SKILL_BAR, "RefreshSkills", function(...)
@@ -111,7 +117,7 @@ target|table|Object containing the method (e.g., COMBAT)
 method|string|Method name (case-sensitive)
 fn|function|Callback function
 
-Important: Secure hooks cannot be cancelled and use safeCall10 for error handling.
+Important: Secure hooks cannot be cancelled and use sfutil.safeCall10 for error handling.
 
 Usage Example:
 ```lua
@@ -122,6 +128,7 @@ end)
 ```
 ## Hook Table Properties
 The object returned by registration methods contains:
+
 Property|Type|Description
 id|string|Unique identifier (e.g., "MyAddon_Hooks_1")
 target|table|The object that owns the method
@@ -141,7 +148,7 @@ d(hook.target)       -- MAIL_INBOX (table)
 d(hook.method)       -- "SendMail" (string)
 ```
 ## Hook Management Methods
-Individual Hook Control
+### Individual Hook Control
 Method|Description
 manager:get(id)|Retrieve hook table by ID (returns nil if not found)
 manager:enable(id)|Activate specific hook
@@ -163,6 +170,7 @@ myHooks:toggle(logHook.id)
 -- Remove hook permanently
 myHooks:remove(logHook.id)
 ```
+
 ## Batch Control
 Method|Description
 -- | --
@@ -188,6 +196,7 @@ local function ToggleDebug()
     myHooks:toggleAll()
 end
 ```
+
 ## Complete Workflow Example
 ```lua
 -- =============================================================================
@@ -252,6 +261,7 @@ EVENT_MANAGER:RegisterForEvent(
     OnAddonUnload
 )
 ```
+
 ## Debugging & Inspection
 While there's no built-in describeAll method in the current implementation, you can add debugging utilities:
 ```lua
@@ -274,6 +284,7 @@ end
 -- Usage
 InspectHooks(myHooks)
 ```
+
 ## Best Practices
 ✅ Do
 
@@ -289,6 +300,7 @@ inventoryHookId = inventoryHook.id  -- Save for later
 -- Later...
 myHooks:toggle(inventoryHookId)
 ```
+
 ❌ Don't
 * Register the same hook twice with same ID (will return nil)
 * Assume hooks are always active (check enabled property)
