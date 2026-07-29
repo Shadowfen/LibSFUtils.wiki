@@ -11,7 +11,7 @@ sfutil.isEmpty(tbl)|Check if table has no keys (returns nil for non-tables)
 sfutil.RemainsInList(listA, listB)|Find items in A not present in B
 sfutil.dTable(vtable, depth, name)|Debug string representation
 
-Configuration Merging Example:
+### Configuration Merging Example:
 ```lua
 local defaults = {
     soundEnabled = true,
