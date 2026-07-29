@@ -73,6 +73,7 @@ local hookObj = manager:PreHook(target, method, fn)
 ```
 
 Parameter|Type|Description
+-- | -- | --
 target|table|Object containing the method (e.g., MAIL_INBOX, _G)
 method|string|Method name (case-sensitive)
 fn|function|Callback function (signature matches original)
