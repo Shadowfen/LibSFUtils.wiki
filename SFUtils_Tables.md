@@ -1,5 +1,6 @@
 ## Table Utilities
 Function|Description
+--|--
 sfutil.safeTable(tbl)|Return table or empty {}
 sfutil.safeClearTable(tbl)|Clear all entries safely
 sfutil.deepCopy(orig, seen)|Deep copy with circular reference protection
