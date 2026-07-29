@@ -8,7 +8,7 @@ sfutil.dstr(delim, ...)|Concatenation with delimiter between elements
 sfutil.str1(...)|Legacy version (prefer sfutil.str)
 sfutil.lstr1(...)|Legacy version (prefer sfutil.lstr)
 
-Features:
+#### Features:
 
 Numbers → tostring() (or GetString() for lstr)
 Tables → Recursively expanded (keys + values)
