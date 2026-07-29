@@ -98,6 +98,7 @@ local hookObj = manager:PostHook(target, method, fn)
 ```
 
 Parameter|Type|Description
+-- | -- | --
 target|table|Object containing the method
 method|string|Method name (case-sensitive)
 fn|function|Callback function
@@ -114,6 +115,7 @@ Uses SecurePostHook for combat/security-critical functions. Errors in the callba
 local hookObj = manager:SecurePostHook(target, method, fn)
 ```
 Parameter|Type|Description
+-- | -- | --
 target|table|Object containing the method (e.g., COMBAT)
 method|string|Method name (case-sensitive)
 fn|function|Callback function
@@ -131,6 +133,7 @@ end)
 The object returned by registration methods contains:
 
 Property|Type|Description
+-- | -- | --
 id|string|Unique identifier (e.g., "MyAddon_Hooks_1")
 target|table|The object that owns the method
 method|string|Method name (case-sensitive)
@@ -151,6 +154,7 @@ d(hook.method)       -- "SendMail" (string)
 ## Hook Management Methods
 ### Individual Hook Control
 Method|Description
+-- | --
 manager:get(id)|Retrieve hook table by ID (returns nil if not found)
 manager:enable(id)|Activate specific hook
 manager:disable(id)|Deactivate specific hook (callback skipped, but registered)
@@ -320,6 +324,7 @@ Cannot retrieve original function (only callback)|Store original function refere
 ## API Reference Summary
 ### Class Methods
 Signature|Purpose
+-- | --
 HookManager:New(baseName?)|Create new instance
 manager:PreHook(target, method, fn)|Register pre-hook
 manager:PostHook(target, method, fn)|Register post-hook
@@ -327,6 +332,7 @@ manager:SecurePostHook(target, method, fn)|Register secure hook
 
 ### Instance Methods
 Signature|Purpose
+-- | --
 manager:get(id)|Get hook by ID
 manager:enable(id)|Activate hook
 manager:disable(id)|Deactivate hook
@@ -338,6 +344,7 @@ manager:toggleAll()|Flip all hook states
 
 ### Hook Object Properties
 Property|Type|Read/Write
+-- | -- | --
 id|string|Read-only
 target|table|Read-only|
 method|string|Read-only
