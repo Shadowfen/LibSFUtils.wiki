@@ -1,4 +1,4 @@
-Logging-related functions
+#Logging-related functions
 
 ## SafeLoggerFunction()
 
