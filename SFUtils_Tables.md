@@ -1,4 +1,5 @@
 ## Table Utilities
+
 Function|Description
 --|--
 sfutil.safeTable(tbl)|Return table or empty {}
