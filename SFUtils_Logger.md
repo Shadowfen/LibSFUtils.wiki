@@ -2,7 +2,7 @@
 
 ## SafeLoggerFunction()
 
-**sfutil.SafeLoggerFunction(namespace, loggervar, addonname)**
+`sfutil.SafeLoggerFunction(namespace, loggervar, addonname)`
 
 Returns a function which will return a logger object (creating it if necessary first).
 If a logger gets created, it will be enabled by default. (Debug-level will be DISABLED by default.)
@@ -18,7 +18,7 @@ the preliminary checking is done only before the function is created - not every
 
 ## SafeLogger()
 
-**function sfutil.SafeLogger(namespace, loggervar, addonname)**
+`function sfutil.SafeLogger(namespace, loggervar, addonname)`
 
 Returns a logger object (creating it if necessary first)
 
