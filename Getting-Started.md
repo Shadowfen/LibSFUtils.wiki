@@ -38,6 +38,9 @@ For example:
 
 | Module | Purpose |
 |---------|---------|
+| [Addon Chatter & Slash Help](https://github.com/Shadowfen/LibSFUtils/wiki/AddonChatter-and-SlashHelp--Chat-Utilities) |
+| [Predefined Colors](https://github.com/Shadowfen/LibSFUtils/wiki/Predefined-Colors) |
+| [Miscellaneous Utility Functions](https://github.com/Shadowfen/LibSFUtils/wiki/Miscellaneous-Utility-Functions) |
 | [String utilities](https://github.com/Shadowfen/LibSFUtils/wiki/SFUtils_Strings) | Formatting and text manipulation |
 | [Color utilities](https://github.com/Shadowfen/LibSFUtils/wiki/SFUtils_Color) | Color creation; text and icon colorization |
 | [Table utilities](https://github.com/Shadowfen/LibSFUtils/wiki/SFUtils_Tables) | Searching, copying, and merging tables |
