@@ -563,7 +563,25 @@ sfutil.systemMsg(prefix, "Settings loaded.")
 
 ---
 
+## AddonChatter and SlashHelp Utilities
+`addonChatter` provides a complete lightweight messaging system for ESO addons.
 
+###Main features:
+Feature | Function
+-- | --
+Create chat handler | New()
+Normal messages | systemMessage()
+Debug messages | debugMsg() / d()
+Enable debugging | enableDebug()
+Disable debugging | disableDebug()
+Toggle debugging | toggleDebug()
+Check debug state | isDebugEnabled()
+Configure colors | setNormalColor() / setDebugColor()
+Display command help | slashHelp()
+
+It is designed to provide simple, consistent, and efficient addon communication.
+
+For more details, look at [AddonChatter & SlashHelp Chat Utilities](https://github.com/Shadowfen/LibSFUtils/wiki/AddonChatter-and-SlashHelp--Chat-Utilities)
 
 ## Summary
 
