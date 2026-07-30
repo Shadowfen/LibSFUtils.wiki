@@ -240,38 +240,44 @@ This is useful when displaying the state in chat or UI controls.
 
 ## Color Configuration
 
-### `sfutil.addonChatter:setNormalColor(hexColor)`
+`addonChatter` supports customizing the colors used for:
+
+- Addon prefix text.
+- Normal messages.
+- Debug messages.
+
+## Normal Message Color
+
+`sfutil.addonChatter:setNormalColor(hexColor)`
 
 Changes the color used for normal messages.
 
-#### Syntax
-
-```lua
-chat:setNormalColor(color)
-```
-
-#### Example
+### Example
 
 ```lua
 chat:setNormalColor(sfutil.hex.white)
 ```
 
 ---
-
-### `sfutil.addonChatter:setDebugColor(hexColor)`
+## Debug Message Color
+`sfutil.addonChatter:setDebugColor(hexColor)`
 
 Changes the color used for debug messages.
 
-#### Syntax
-
-```lua
-chat:setDebugColor(color)
-```
-
-#### Example
+### Example
 
 ```lua
 chat:setDebugColor(sfutil.hex.orange)
+```
+
+## Prefix Color
+
+The prefix color is set during initialization but can be changed by rebuilding the prefix
+```lua
+chat.prefix = sfutil.initSystemMsgPrefix(
+    "MyAddon",
+    color
+)
 ```
 
 ---
