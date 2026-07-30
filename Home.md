@@ -20,6 +20,8 @@ d(SF.bool2str(true))
 ✓ Queues<br>
 ✓ Convenience APIs<br>
 
+---
+
 ## Strings
 
 `function LibSFUtils.str(...) `<br>
