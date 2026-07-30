@@ -44,13 +44,13 @@ For example:
 | [String utilities](https://github.com/Shadowfen/LibSFUtils/wiki/SFUtils_Strings) | Formatting and text manipulation |
 | [Color utilities](https://github.com/Shadowfen/LibSFUtils/wiki/SFUtils_Color) | Color creation; text and icon colorization |
 | [Table utilities](https://github.com/Shadowfen/LibSFUtils/wiki/SFUtils_Tables) | Searching, copying, and merging tables |
-|[ `Logger`](https://github.com/Shadowfen/LibSFUtils/wiki/SFUtils_Logger) | Debug and diagnostic output |
-| [`EventManager`](https://github.com/Shadowfen/LibSFUtils/wiki/SFUtils_Events) | Centralized management of ESO events |
-| [`CallLater`](https://github.com/Shadowfen/LibSFUtils/wiki/SFUtils_CallLater) | Delayed and periodic timers |
-| [`HookManager`](https://github.com/Shadowfen/LibSFUtils/wiki/SFUtils_HookManager) | Centralized management of ESO hooks |
-| `VersionChecker` | Compare addon versions and compatibility |
-| `Queue` | FIFO queue implementation |
-| `TimedQueue` | Queue with delayed processing |
+| [Logger](https://github.com/Shadowfen/LibSFUtils/wiki/SFUtils_Logger) | Debug and diagnostic output |
+| [Event Manager](https://github.com/Shadowfen/LibSFUtils/wiki/SFUtils_Events) | Centralized management of ESO events |
+| [CallLater](https://github.com/Shadowfen/LibSFUtils/wiki/SFUtils_CallLater) | Delayed and periodic timers |
+| [Hook Manager](https://github.com/Shadowfen/LibSFUtils/wiki/SFUtils_HookManager) | Centralized management of ESO hooks |
+| VersionChecker | Compare addon versions and compatibility |
+| Queue | FIFO queue implementation |
+| TimedQueue | Queue with delayed processing |
 
 Each module has its own documentation page with complete API details and examples.
 
