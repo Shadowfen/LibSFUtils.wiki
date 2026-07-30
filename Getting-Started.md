@@ -1,6 +1,6 @@
 ## Installation
 
-Install **LibSFUtils** like any other ESO library.
+Install **LibSFUtils** like any other ESO addon.
 
 If your addon depends on LibSFUtils, list it in your addon's manifest (`.txt`) file.
 
