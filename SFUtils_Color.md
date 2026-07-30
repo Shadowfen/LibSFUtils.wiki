@@ -1,3 +1,39 @@
+# Color Utilities
+
+LibSFUtils provides a comprehensive set of functions for converting between RGB values, hexadecimal color strings, and ESO color tags. It also includes the lightweight **SF_Color** class for storing, manipulating, and displaying colors efficiently.
+
+Unlike `ZO_ColorDef`, `SF_Color` caches its hexadecimal representation, reducing repeated formatting overhead when colors are used frequently.
+
+---
+
+# Features
+
+- Convert RGB values to hexadecimal strings
+- Convert hexadecimal strings to RGBA values
+- Support for ESO color tags (`|cRRGGBB`)
+- Support for alpha (`AARRGGBB`) hex strings
+- Lightweight `SF_Color` class
+- Cached hexadecimal values for improved performance
+- Clone and compare colors
+- Convert to `ZO_ColorDef`
+- Colorize text for chat and UI
+
+---
+
+# Color Formats
+
+The library recognizes several common color formats.
+
+| Format | Example | Description |
+|---------|---------|-------------|
+| `RRGGBB` | `FF0000` | Standard RGB hexadecimal |
+| `AARRGGBB` | `80FF0000` | RGB with alpha |
+| `|cRRGGBB` | `|cFF0000` | ESO color tag |
+| RGB floats | `1, 0, 0` | Values between 0 and 1 |
+| RGB integers | `255, 0, 0` | Values between 0 and 255 (SF_Color only) |
+
+---
+
 # Convenience Color Tables
 
 Defines values for : junk, normal, fine, superior, epic, legendary as well as some other colors that I commonly use
@@ -6,122 +42,473 @@ Defines values for : junk, normal, fine, superior, epic, legendary as well as so
 `LibSFUtils.hex` - an alias table for just the hex color values <br>
 `LibSFUtils.rgb` - an alias table for just the rgb color values <br>
 
-# Standalone Color Functions
+---
+
+# Conversion Functions
+
 ## colorRGBToHex()
-`function sfutil.colorRGBToHex(r, g, b)`
 
-Turn a ([0,1])^3 RGB colour to "ABCDEF" form.
+Converts RGB float values into a six-character hexadecimal string.
+
+```lua
+local hex = SF.colorRGBToHex(1, 0, 0)
+-- "FF0000"
+```
+
+### Syntax
+
+```lua
+SF.colorRGBToHex(r, g, b)
+```
+
+### Parameters
+
+| Parameter | Type | Description |
+|-----------|------|-------------|
+| `r` | number | Red (0–1) |
+| `g` | number | Green (0–1) |
+| `b` | number | Blue (0–1) |
+
+### Returns
+
+A six-character hexadecimal string.
+
+---
+
 ## colorHexToRGBA()
-`function sfutil.colorHexToRGBA(colourString)`
 
-Convert "rrggbb" hex color into float numbers.<br>
-Prefer [sfutil.ConvertHexToRGBA()](https://github.com/Shadowfen/LibSFUtils/wiki/SFUtils_Color#converthextorgba) as it is more flexible.
+Converts a six-character hexadecimal string into RGBA floats.
 
-## ConvertRGBToHex(r, g, b)
-`function sfutil.ConvertRGBToHex(r, g, b)`
+```lua
+local r, g, b, a = SF.colorHexToRGBA("00FF00")
+```
 
-Turn a ([0,1])^3 RGB colour to "|cABCDEF" form. We could use
-ZO_ColorDef to build this, but we use so many colors, we won't do it.<br>
-Note: This is NOT the same as the LibSFUtils.colorRGBToHex() function!
+### Syntax
+
+```lua
+SF.colorHexToRGBA(hex)
+```
+
+### Returns
+
+```lua
+r, g, b, a
+```
+
+Values range from `0` to `1`.
+
+If the input is invalid or `nil`, white (`1,1,1,1`) is returned.
+
+---
+
+## ConvertRGBToHex()
+
+Creates an ESO color tag.
+
+```lua
+local tag = SF.ConvertRGBToHex(1, 0, 0)
+
+-- "|cFF0000"
+```
+
+### Syntax
+
+```lua
+SF.ConvertRGBToHex(r, g, b)
+```
+
+Unlike `colorRGBToHex()`, this function returns the complete ESO color prefix.
+
+---
 
 ## ConvertHexToRGBA()
-`function sfutil.ConvertHexToRGBA(colourString)`
 
-Convert a colour from hexadecimal form to `{[0,1],[0,1],[0,1]}` RGB form.<br>
-Note: This is NOT the same as the older LibSFUtils.colorHexToRGBA() function
-as it can convert from a variety of hex string formats for colors:<br>
-|crrggbb, aarrggbb, and rrggbb
+Converts several hexadecimal formats into RGBA values.
+
+Supported inputs include:
+- `RRGGBB`
+- `AARRGGBB`
+- `|cRRGGBB`
+
+```lua
+local r, g, b, a = SF.ConvertHexToRGBA("|c00FF00")
+```
+
+### Syntax
+
+```lua
+SF.ConvertHexToRGBA(hex)
+```
+
+### Returns
+
+```lua
+r, g, b, a
+```
+
+Invalid values return opaque white.
+
+---
 
 ## ConvertHexToRGBAPacked()
-`function sfutil.ConvertHexToRGBAPacked(colourString)`
 
-Convert a colour from "|cABCDEF" form to [0,1] RGB form and return them in a table.
+Returns the converted values in a table.
 
-# The SF_Color Object
+```lua
+local color = SF.ConvertHexToRGBAPacked("80FF0000")
 
-## SF_Color:New()
-`function SF_Color:New(pr, pg, pb, pa)`
+d(color.r)
+d(color.a)
+```
 
-Create a color object.<br>
-This is a storage container for:
-* hex - a 6-character hex representation of the RGB color
-* rgb - a table containing the float values for r, g, b, a  (values btwn 0-1)with some handy related functions.
+### Syntax
 
-Why not use the already existing ZO_ColorDef? The intention is to have an object
-which does not do as much calculation behind the scenes with every use - with the
-intention of optimizing speed at the expense of a little extra memory.
-The capability to convert between SF_Color and ZO_ColorDef is provided.
+```lua
+SF.ConvertHexToRGBAPacked(hex)
+```
 
-Parameters options:
-* pr, pg, pb, pa - The RGB floats between 0-1.
-  Missing (nil) rgba values will be set to 1.
-* pr - The hex value (6-character string rrggbb) to set the color to.
-* pr - The hex value (8-character string aarrggbb) to set the color to.
-* pr - Another SF_Color object to copy values from.
-* pr - A ZO_ColorDef to copy/calculate values from.
+### Returns
 
-## SF_Color:UnpackRGB()
-`function SF_Color:UnpackRGB()`
+```lua
+{
+    r = ...,
+    g = ...,
+    b = ...,
+    a = ...
+}
+```
+---
 
-Returns the color values r, g, b (in that order): color values are in [0,1]
+# The SF_Color Class
 
-## SF_Color:UnpackRGBA()
-`function SF_Color:UnpackRGBA()`
+`SF_Color` stores color information in both floating-point and cached hexadecimal form.
 
-Returns the color values r, g, b, a (in that order): color values are in [0,1]
+This minimizes repeated conversions when colors are used frequently for UI text.
 
-## SF_Color:SetAlpha
-`function SF_Color:SetAlpha(a)`
+---
 
-## SF_Color:SetColor()
-`function SF_Color:SetColor(r, g, b, a)`
+## Creating Colors
 
-Set a color object to a particular color value. 
+### From RGB Floats
 
-Parameters:
-* pr, pg, pb, pa - The RGB floats between 0-1. Missing (nil) rgba values will be set to 1.
-* pr - The hex value (6-character string) to set the color to.
-* pr - Another SF_Color object to copy values from.
-* pr - A ZOS ZO_ColorDef to copy/calculate values from.
+```lua
+local color = SF_Color:New(1, 0, 0)
+```
 
-## SF_Color:ToZO_ColorDef()
-`function SF_Color:ToZO_ColorDef()`
+---
 
-Create a ZO_ColorDef object with the same color values as are in the SF_Color object.
+### From RGB Integers
 
-Returns a ZO_ColorDef object.
+```lua
+local color = SF_Color:New(255, 0, 0)
+```
 
-## SF_Color:Colorize()
-`function SF_Color:Colorize(text)`
+---
 
-Add the colorizing markup to a string of text for display
+### From Hexadecimal
 
-Parameter:
-* text - string text to be colorized, or
-* text - number to use GetString() on to get text to color
+```lua
+local color = SF_Color:New("FF0000")
+```
 
-Return:
-* string - colorized text
+or
 
-## SF_Color:IsEqual()
-`function SF_Color:IsEqual(other)`
+```lua
+local color = SF_Color:New("80FF0000")
+```
 
-Determine if the color values are equivalent (even if the structures are not).
-Parameter:
-* other - a ZO_ColorDef object, or
-* other - a SF_Color object
+---
 
-## SF_Color:Clone()
-`function SF_Color:Clone()`
+### From Another SF_Color
 
-Create another SF_Color instance that as the same color values as this one.
+```lua
+local copy = SF_Color:New(existingColor)
+```
 
-## SF_Color:ToHex()
-`function SF_Color:ToHex()`
+---
 
+### From a ZO_ColorDef
 
+```lua
+local color = SF_Color:New(ZO_SELECTED_TEXT)
+```
 
+---
 
+# Methods
+
+## Initialize()
+
+Reuses an existing color object.
+
+```lua
+color:Initialize(0, 1, 0)
+```
+
+Useful for reducing garbage collection.
+
+---
+
+## SetColor()
+
+Changes the current color.
+
+```lua
+color:SetColor(1, 0, 0)
+
+color:SetColor("00FF00")
+
+color:SetColor(otherColor)
+```
+
+### Accepted Inputs
+
+- RGB floats
+- RGB integers
+- Hex strings
+- `SF_Color`
+- `ZO_ColorDef`
+
+Returns the color object for method chaining.
+
+---
+
+## SetAlpha()
+
+Changes only the alpha value.
+
+```lua
+color:SetAlpha(0.5)
+```
+
+---
+
+## UnpackRGB()
+
+Returns RGB values.
+
+```lua
+local r, g, b = color:UnpackRGB()
+```
+
+---
+
+## UnpackRGBA()
+
+Returns RGBA values.
+
+```lua
+local r, g, b, a = color:UnpackRGBA()
+```
+
+Works for both `SF_Color` and `ZO_ColorDef`.
+
+---
+
+## ToHex()
+
+Returns the cached hexadecimal string.
+
+```lua
+local hex = color:ToHex()
+```
+
+Returns:
+
+```
+FF0000
+```
+
+Alpha is not included.
+
+---
+
+## ToZO_ColorDef()
+
+Creates a new `ZO_ColorDef`.
+
+```lua
+local zoColor = color:ToZO_ColorDef()
+```
+
+---
+
+## Clone()
+
+Creates an identical copy.
+
+```lua
+local duplicate = color:Clone()
+```
+
+---
+
+## IsEqual()
+
+Compares two colors.
+
+```lua
+if color:IsEqual(otherColor) then
+    d("Same color")
+end
+```
+
+Supports comparison with both `SF_Color` and `ZO_ColorDef`.
+
+---
+
+## Colorize()
+
+Wraps text with ESO color tags.
+
+```lua
+local text = color:Colorize("Hello")
+```
+
+Produces:
+
+```text
+|cFF0000Hello|r
+```
+
+### Accepts
+
+- strings
+- numbers (localized string IDs)
+- other values (converted using `tostring()`)
+
+---
+
+## Callable Objects
+
+`SF_Color` implements Lua's `__call` metamethod.
+
+Instead of
+
+```lua
+color:Colorize("Hello")
+```
+
+you can write
+
+```lua
+color("Hello")
+```
+
+Both produce identical results.
+
+---
+
+# Examples
+
+## Create a Red Color
+
+```lua
+local red = SF_Color:New(1, 0, 0)
+```
+
+---
+
+## Display Colored Text
+
+```lua
+d(red("Danger!"))
+```
+
+---
+
+## Clone a Color
+
+```lua
+local copy = red:Clone()
+```
+
+---
+
+## Convert to ZO_ColorDef
+
+```lua
+label:SetColor(red:ToZO_ColorDef():UnpackRGBA())
+```
+
+---
+
+## Compare Colors
+
+```lua
+if red:IsEqual(copy) then
+    d("Equal")
+end
+```
+
+---
+
+## Convert Hex to RGBA
+
+```lua
+local r, g, b, a =
+    SF.ConvertHexToRGBA("80FF0000")
+```
+
+---
+
+# Choosing the Right Function
+
+| You have... | Use... |
+|--------------|---------|
+| RGB floats | `colorRGBToHex()` |
+| RGB floats and need an ESO tag | `ConvertRGBToHex()` |
+| Hex string | `ConvertHexToRGBA()` |
+| Hex string as a table | `ConvertHexToRGBAPacked()` |
+| Frequently reused colors | `SF_Color` |
+
+---
+
+# Technical Notes
+
+## Cached Hexadecimal Values
+
+`SF_Color` stores both RGBA values and a cached six-character hexadecimal string.
+
+This avoids repeatedly formatting hexadecimal strings during rendering.
+
+---
+
+## Alpha Support
+
+`SF_Color` stores alpha internally.
+
+However, the cached hexadecimal string returned by `ToHex()` contains only RGB values.
+
+This matches ESO's color tags (`|cRRGGBB`), which do not support alpha.
+
+To display transparency, apply the alpha channel separately using UI controls such as:
+
+```lua
+control:SetColor(color:UnpackRGBA())
+```
+
+---
+
+## Integer vs Float Input
+
+`SetColor()` determines the input format by examining the first numeric parameter.
+
+If the first value is greater than `1`, all numeric parameters are treated as integers (`0–255`).
+
+Otherwise they are treated as floating-point values (`0–1`).
+
+Mixing integer and floating-point values is not supported.
+
+---
+
+## Performance
+
+`SF_Color` is intended as a lightweight alternative to `ZO_ColorDef`.
+
+It avoids repeated conversions and only creates a `ZO_ColorDef` when explicitly requested via `ToZO_ColorDef()`.
+
+For frequently reused colors—such as chat output, UI labels, and status indicators—`SF_Color` generally incurs less conversion overhead than repeatedly formatting hexadecimal strings or creating temporary `ZO_ColorDef` instances.
 
 
 
