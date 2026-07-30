@@ -55,7 +55,7 @@ The object is initialized with:
 
 # Message Functions
 
-## `systemMessage(...)`
+## `sfutil.addonChatter:systemMessage(...)`
 
 Displays a normal addon message in ESO chat.
 
@@ -81,7 +81,7 @@ Output:
 
 ---
 
-## `debugMsg(...)`
+## `sfutil.addonChatter:debugMsg(...)`
 
 Displays a debug message if debugging is enabled.
 
@@ -103,7 +103,7 @@ chat:debugMsg("Loading profile:", profileName)
 
 # Debug Control
 
-## `enableDebug()`
+## `sfutil.addonChatter:enableDebug()`
 
 Enables debug output.
 
@@ -125,7 +125,7 @@ chat:debugMsg("Debug mode enabled.")
 
 ---
 
-## `disableDebug()`
+## `sfutil.addonChatter:disableDebug()`
 
 Disables debug output.
 
@@ -139,7 +139,7 @@ chat:disableDebug()
 
 ---
 
-## `toggleDebug()`
+## `sfutil.addonChatter:toggleDebug()`
 
 Toggles the current debug state.
 
@@ -155,7 +155,7 @@ chat:toggleDebug()
 
 ---
 
-## `isDebugEnabled()`
+## `sfutil.addonChatter:isDebugEnabled()`
 
 Returns the current debug state.
 
@@ -182,7 +182,7 @@ end
 
 ---
 
-## `getDebugState()`
+## `sfutil.addonChatter:getDebugState()`
 
 Returns the debug state as a string.
 
@@ -212,7 +212,7 @@ This is useful when displaying the state in chat or UI controls.
 
 ## Color Configuration
 
-### `setNormalColor(hexColor)`
+### `sfutil.addonChatter:setNormalColor(hexColor)`
 
 Changes the color used for normal messages.
 
@@ -230,7 +230,7 @@ chat:setNormalColor(sfutil.hex.white)
 
 ---
 
-### `setDebugColor(hexColor)`
+### `sfutil.addonChatter:setDebugColor(hexColor)`
 
 Changes the color used for debug messages.
 
