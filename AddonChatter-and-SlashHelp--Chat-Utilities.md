@@ -370,8 +370,6 @@ This makes `addonChatter` suitable for addons where debug calls remain in produc
 
 ---
 
----
-
 ## Design Notes
 ### Debug Performance
 
@@ -390,6 +388,7 @@ end
 ```
 This makes it inexpensive to leave debug statements in production code.
 
+---
 ---
 ## Slash Command Help
 
