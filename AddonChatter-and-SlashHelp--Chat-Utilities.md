@@ -1,4 +1,4 @@
-# Why Use addonChatter?
+## Why Use addonChatter?
 
 ESO addons frequently need to:
 
@@ -364,6 +364,28 @@ This makes `addonChatter` suitable for addons where debug calls remain in produc
 
 ---
 
+---
+
+## Design Notes
+### Debug Performance
+
+addonChatter avoids unnecessary debug checks by replacing the debug function itself.
+
+Disabled:
+```lua
+chat.d = function()
+end
+```
+Enabled:
+```lua
+chat.d = function(...)
+    -- send debug message
+end
+```
+This makes it inexpensive to leave debug statements in production code.
+
+---
+
 ## `addonChatter:slashHelp()`
 
 ### Typical Usage
@@ -701,24 +723,6 @@ end
 
 ---
 
-## Design Notes
-### Debug Performance
-
-addonChatter avoids unnecessary debug checks by replacing the debug function itself.
-
-Disabled:
-```lua
-chat.d = function()
-end
-```
-Enabled:
-```lua
-chat.d = function(...)
-    -- send debug message
-end
-```
-This makes it inexpensive to leave debug statements in production code.
-
 ---
 
 ## Notes
@@ -728,6 +732,4 @@ This makes it inexpensive to leave debug statements in production code.
 - Descriptions may be normal strings or ESO string IDs.
 - Commands are displayed in the iteration order returned by `pairs()`.
   If a fixed display order is required, use an array and `ipairs()` instead.
-
----
 
