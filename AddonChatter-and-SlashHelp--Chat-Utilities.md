@@ -2,10 +2,11 @@
 
 ESO addons frequently need to:
 
-- Print status messages.
+- Print status messages to the chat window.
 - Display debug information during development.
 - Provide slash command help.
 - Maintain consistent colors and formatting.
+- Label their addon's chat messages with an addon identifier (as a prefix).
 
 addonChatter centralizes these tasks so every addon does not need its own chat wrapper.
 
@@ -25,29 +26,29 @@ It provides:
 
 ---
 
-# Creating an addonChatter Object
+## Creating an addonChatter Object
 
-## `sfutil.addonChatter:New(addonName)`
+### `sfutil.addonChatter:New(addonName)`
 
 Creates a new addon chat handler.
 
-### Syntax
+#### Syntax
 
 ```lua
 local chat = sfutil.addonChatter:New(addonName)
 ```
 
-### Parameters
+#### Parameters
 
 | Parameter | Description |
 |-----------|-------------|
 | `addonName` | Name displayed in the chat message prefix. |
 
-### Returns
+#### Returns
 
 A new `addonChatter` object.
 
-### Example
+#### Example
 
 ```lua
 local chat = sfutil.addonChatter:New("MyAddon")
@@ -64,21 +65,21 @@ The object is initialized with:
 
 ---
 
-# Message Functions
+## Message Functions
 
-## `sfutil.addonChatter:systemMessage(...)`
+### `sfutil.addonChatter:systemMessage(...)`
 
 Displays a normal addon message in ESO chat.
 
 The message automatically receives the addon prefix and normal message color.
 
-### Syntax
+#### Syntax
 
 ```lua
 chat:systemMessage(...)
 ```
 
-### Example
+#### Example
 
 ```lua
 chat:systemMessage("Settings loaded.")
@@ -92,19 +93,19 @@ Output:
 
 ---
 
-## `sfutil.addonChatter:debugMsg(...)`
+### `sfutil.addonChatter:debugMsg(...)`
 
 Displays a debug message if debugging is enabled.
 
 Debug messages are discarded without formatting or chat output.
 
-### Syntax
+#### Syntax
 
 ```lua
 chat:debugMsg(...)
 ```
 
-### Example
+#### Example
 
 ```lua
 chat:debugMsg("Loading profile:", profileName)
@@ -112,9 +113,9 @@ chat:debugMsg("Loading profile:", profileName)
 
 ---
 
-# Debug Control
+## Debug Control
 
-## `sfutil.addonChatter:enableDebug()`
+### `sfutil.addonChatter:enableDebug()`
 
 Enables debug output.
 
@@ -126,7 +127,7 @@ chat.d(...)
 
 will output debug messages.
 
-### Example
+#### Example
 
 ```lua
 chat:enableDebug()
@@ -136,13 +137,13 @@ chat:debugMsg("Debug mode enabled.")
 
 ---
 
-## `sfutil.addonChatter:disableDebug()`
+### `sfutil.addonChatter:disableDebug()`
 
 Disables debug output.
 
 Debug messages are discarded while disabled.
 
-### Example
+#### Example
 
 ```lua
 chat:disableDebug()
@@ -150,7 +151,7 @@ chat:disableDebug()
 
 ---
 
-## `sfutil.addonChatter:toggleDebug()`
+### `sfutil.addonChatter:toggleDebug()`
 
 Toggles the current debug state.
 
@@ -158,7 +159,7 @@ If debugging is enabled, it is disabled.
 
 If debugging is disabled, it is enabled.
 
-### Example
+#### Example
 
 ```lua
 chat:toggleDebug()
@@ -166,17 +167,17 @@ chat:toggleDebug()
 
 ---
 
-## `sfutil.addonChatter:isDebugEnabled()`
+### `sfutil.addonChatter:isDebugEnabled()`
 
 Returns the current debug state.
 
-### Syntax
+#### Syntax
 
 ```lua
 local enabled = chat:isDebugEnabled()
 ```
 
-### Returns
+#### Returns
 
 | Value | Meaning |
 |-------|---------|
@@ -193,17 +194,17 @@ end
 
 ---
 
-## `sfutil.addonChatter:getDebugState()`
+### `sfutil.addonChatter:getDebugState()`
 
 Returns the debug state as a string.
 
-### Syntax
+#### Syntax
 
 ```lua
 local state = chat:getDebugState()
 ```
 
-### Returns
+#### Returns
 
 Either:
 
