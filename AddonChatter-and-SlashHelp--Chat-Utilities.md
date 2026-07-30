@@ -600,7 +600,86 @@ No additional formatting code is required.
 
 ---
 
-### Notes
+###Localization Support
+
+Descriptions may use ESO string IDs.
+
+Example:
+```lua
+local commands =
+{
+    {
+        "/myaddon help",
+        SI_MYADDON_HELP
+    }
+}
+```
+When a description is numeric, slashHelp() automatically calls:
+```lua
+GetString(description)
+```
+This allows command descriptions to be translated.
+
+---
+
+### Recommended Slash Command Pattern
+```lua
+local HELP_COMMANDS =
+{
+    {"/myaddon help", "Show help"},
+    {"/myaddon debug", "Toggle debug mode"},
+    {"/myaddon reset", "Reset settings"},
+}
+
+
+SLASH_COMMANDS["/myaddon"] =
+function(command)
+
+    if command == "help" then
+
+        chat:slashHelp(
+            "MyAddon Commands",
+            HELP_COMMANDS
+        )
+
+    elseif command == "debug" then
+
+        chat:toggleDebug()
+
+    else
+
+        chat:slashHelp(
+            "MyAddon Commands",
+            HELP_COMMANDS
+        )
+
+    end
+end
+```
+
+---
+
+## Design Notes
+### Debug Performance
+
+addonChatter avoids unnecessary debug checks by replacing the debug function itself.
+
+Disabled:
+```lua
+chat.d = function()
+end
+```
+Enabled:
+```lua
+chat.d = function(...)
+    -- send debug message
+end
+```
+This makes it inexpensive to leave debug statements in production code.
+
+---
+
+## Notes
 
 - `slashHelp()` expects each command entry to contain at least two values.
 - The command table may contain any number of entries.
