@@ -7,6 +7,18 @@ and then use the variables and functions defined in here with your local variabl
 ```
 d(SF.bool2str(true))
 ```
+## Provides:
+
+✓ String helpers
+✓ Table helpers
+✓ Color utilities
+✓ Logging
+✓ Timers
+✓ Hook management
+✓ Version checking
+✓ Safe callback execution
+✓ Queues
+✓ Convenience APIs
 
 ## Strings
 
