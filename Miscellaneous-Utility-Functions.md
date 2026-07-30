@@ -1,18 +1,18 @@
-# Utility Functions Reference
+## Utility Functions Reference
 
 This section documents the miscellaneous helper functions provided by **LibSFUtils**. These utilities simplify common Lua tasks, provide safer function invocation, assist with argument handling, formatting, addon metadata, chat output, and several ESO-specific conveniences.
 
 ---
 
-# Argument Utilities
+## Argument Utilities
 
-## `iter_args(...)`
+### `iter_args(...)`
 
 Creates an iterator for a variable argument list without requiring Lua 5.2's `table.pack()`.
 
 Unlike iterating over a temporary table directly, the iterator returns the current argument index, the argument value, and the total number of arguments on each iteration.
 
-### Syntax
+#### Syntax
 
 ```lua
 for index, value, total in sfutil.iter_args(...) do
@@ -20,13 +20,13 @@ for index, value, total in sfutil.iter_args(...) do
 end
 ```
 
-### Parameters
+#### Parameters
 
 | Parameter | Description |
 |----------|-------------|
 | `...` | Any number of arguments. |
 
-### Returns
+#### Returns
 
 An iterator function returning:
 
@@ -36,7 +36,7 @@ An iterator function returning:
 | `value` | Current argument value. |
 | `total` | Total number of arguments originally supplied. |
 
-### Example
+#### Example
 
 ```lua
 for i, value, total in sfutil.iter_args("a", 5, true) do
@@ -54,32 +54,32 @@ Output
 
 ---
 
-# Function Utilities
+## Function Utilities
 
-## `closure(callback, selfTable)`
+### `closure(callback, selfTable)`
 
 Creates a closure that permanently binds a table as the first parameter passed to a callback.
 
 This is useful when passing object methods as callbacks while preserving the desired `self` value.
 
-### Syntax
+#### Syntax
 
 ```lua
 local fn = sfutil.closure(callback, selfTable)
 ```
 
-### Parameters
+#### Parameters
 
 | Parameter | Description |
 |----------|-------------|
 | `callback` | Function to invoke later. |
 | `selfTable` | Table passed as the first parameter to the callback. |
 
-### Returns
+#### Returns
 
 A callable function.
 
-### Example
+#### Example
 
 ```lua
 local callback = sfutil.closure(MyObject.Update, MyObject)
@@ -95,7 +95,7 @@ MyObject.Update(MyObject, 10, 20)
 
 ---
 
-## `WrapFunction()`
+### `WrapFunction()`
 
 Wraps an existing function so all future calls pass through a wrapper function.
 
@@ -107,7 +107,7 @@ This is useful for:
 - instrumentation
 - temporary hooks
 
-### Syntax
+#### Syntax
 
 Global function
 
@@ -121,7 +121,7 @@ Namespaced function
 sfutil.WrapFunction(namespace, "FunctionName", wrapper)
 ```
 
-### Wrapper Signature
+#### Wrapper Signature
 
 ```lua
 function wrapper(originalFunction, ...)
@@ -129,7 +129,7 @@ function wrapper(originalFunction, ...)
 
 The wrapper receives the original function as its first argument and may call it or completely replace its behavior.
 
-### Example
+#### Example
 
 ```lua
 sfutil.WrapFunction("MyFunction",
@@ -143,21 +143,21 @@ sfutil.WrapFunction("MyFunction",
 
 ---
 
-# Safe Function Calls
+## Safe Function Calls
 
-## `safeCall10(fn, ...)`
+### `safeCall10(fn, ...)`
 
 Executes a function inside `pcall()` and safely returns up to ten return values without creating a temporary table.
 
 This version minimizes memory allocations and is useful for frequently called functions.
 
-### Syntax
+#### Syntax
 
 ```lua
 local ok, result1, result2 = sfutil.safeCall10(fn, ...)
 ```
 
-### Returns
+#### Returns
 
 | Return | Description |
 |---------|-------------|
@@ -170,7 +170,7 @@ On failure
 false, errorMessage
 ```
 
-### Example
+#### Example
 
 ```lua
 local ok, value = sfutil.safeCall10(MyFunction)
@@ -178,26 +178,26 @@ local ok, value = sfutil.safeCall10(MyFunction)
 
 ---
 
-## `safeCall(fn, ...)`
+### `safeCall(fn, ...)`
 
 Executes a function safely using `pcall()`.
 
 Unlike `safeCall10()`, this version preserves every return value by storing them temporarily in a table.
 
-### Syntax
+#### Syntax
 
 ```lua
 local ok, ... = sfutil.safeCall(fn, ...)
 ```
 
-### Returns
+#### Returns
 
 | Return | Description |
 |---------|-------------|
 | `ok` | Success flag. |
 | remaining | All values returned by the function. |
 
-### Example
+#### Example
 
 ```lua
 local ok, a, b, c, d = sfutil.safeCall(MyFunction)
@@ -205,13 +205,13 @@ local ok, a, b, c, d = sfutil.safeCall(MyFunction)
 
 ---
 
-# Boolean Utilities
+## Boolean Utilities
 
-## `bool2str(bool)`
+### `bool2str(bool)`
 
 Converts a boolean value into `"true"` or `"false"`.
 
-### Example
+#### Example
 
 ```lua
 sfutil.bool2str(true)
@@ -225,7 +225,7 @@ true
 
 ---
 
-## `str2bool(str)`
+### `str2bool(str)`
 
 Converts a string representation into a boolean.
 
@@ -236,7 +236,7 @@ Accepted true values:
 
 Everything else returns `false`.
 
-### Example
+#### Example
 
 ```lua
 sfutil.str2bool("true")
@@ -250,7 +250,7 @@ true
 
 ---
 
-## `isTrue(value)`
+### `isTrue(value)`
 
 Performs a stricter boolean test than Lua's built-in truthiness.
 
@@ -263,7 +263,7 @@ Returns `true` only for the following values:
 
 Everything else returns `false`.
 
-### Example
+#### Example
 
 ```lua
 sfutil.isTrue("1")
@@ -279,13 +279,13 @@ true
 
 # Default Value Utilities
 
-## `nilDefault(value, default)`
+### `nilDefault(value, default)`
 
 Returns `default` only if `value` is `nil`.
 
 Unlike Lua's `or` operator, `false` is preserved.
 
-### Example
+#### Example
 
 ```lua
 local enabled = sfutil.nilDefault(saved.enabled, false)
@@ -293,14 +293,14 @@ local enabled = sfutil.nilDefault(saved.enabled, false)
 
 ---
 
-## `nilDefaultStr(value, default)`
+### `nilDefaultStr(value, default)`
 
 Returns `default` if the value is either:
 
 - `nil`
 - an empty string
 
-### Example
+#### Example
 
 ```lua
 local name = sfutil.nilDefaultStr(userName, "Unknown")
@@ -308,9 +308,9 @@ local name = sfutil.nilDefaultStr(userName, "Unknown")
 
 ---
 
-# Addon Metadata
+## Addon Metadata
 
-## `addonMeta(namespace, addonName)`
+### `addonMeta(namespace, addonName)`
 
 Creates or populates a table containing information about the current addon and player.
 
@@ -326,7 +326,7 @@ Creates or populates a table containing information about the current addon and 
 | `fmtCharName` | Formatted character name. |
 | `API` | Current ESO API version. |
 
-### Example
+#### Example
 
 ```lua
 local meta = sfutil.addonMeta("MyAddon")
@@ -334,13 +334,13 @@ local meta = sfutil.addonMeta("MyAddon")
 
 ---
 
-# Time Utilities
+## Time Utilities
 
-## `secondsToClock(seconds)`
+### `secondsToClock(seconds)`
 
 Converts a number of seconds into an `HH:MM:SS` string.
 
-### Example
+#### Example
 
 ```lua
 sfutil.secondsToClock(3665)
@@ -354,9 +354,9 @@ Returns
 
 ---
 
-# System Chat Utilities
+## System Chat Utilities
 
-## `initSystemMsgPrefix(addonName[, color])`
+### `initSystemMsgPrefix(addonName[, color])`
 
 Creates a colored prefix suitable for addon chat messages.
 
@@ -376,11 +376,11 @@ with color formatting applied.
 
 ---
 
-## `systemMsg(prefix, text[, color])`
+### `systemMsg(prefix, text[, color])`
 
 Displays a colored message in the ESO system chat.
 
-### Example
+#### Example
 
 ```lua
 sfutil.systemMsg(prefix, "Settings loaded.")
@@ -388,7 +388,7 @@ sfutil.systemMsg(prefix, "Settings loaded.")
 
 ---
 
-# `addonChatter`
+## `addonChatter`
 
 `addonChatter` is a lightweight helper object that manages normal and debug output in ESO chat.
 
@@ -396,7 +396,7 @@ It automatically applies colors and prefixes to messages.
 
 ---
 
-## Creating an Instance
+### Creating an Instance
 
 ```lua
 local chat = sfutil.addonChatter:New("MyAddon")
@@ -404,7 +404,7 @@ local chat = sfutil.addonChatter:New("MyAddon")
 
 ---
 
-## Normal Messages
+### Normal Messages
 
 ```lua
 chat:systemMessage("Addon initialized.")
@@ -412,7 +412,7 @@ chat:systemMessage("Addon initialized.")
 
 ---
 
-## Debug Messages
+### Debug Messages
 
 Enable debugging
 
@@ -440,9 +440,9 @@ chat:debugMsg("Loaded profile.")
 
 ---
 
-## Debug State
+### Debug State
 
-### `isDebugEnabled()`
+#### `isDebugEnabled()`
 
 Returns
 
@@ -458,7 +458,7 @@ false
 
 ---
 
-### `getDebugState()`
+#### `getDebugState()`
 
 Returns the string
 
@@ -474,7 +474,7 @@ false
 
 ---
 
-## Changing Colors
+### Changing Colors
 
 ```lua
 chat:setNormalColor(sfutil.hex.white)
@@ -484,9 +484,9 @@ chat:setDebugColor(sfutil.hex.orange)
 
 ---
 
-## Slash Command Help
+### Slash Command Help
 
-### `slashHelp(title, commands)`
+#### `slashHelp(title, commands)`
 
 Displays a formatted list of slash commands.
 
@@ -510,7 +510,7 @@ Commands
 
 ---
 
-# Summary
+## Summary
 
 These utility functions provide convenient wrappers around many common Lua and ESO programming tasks, including:
 
