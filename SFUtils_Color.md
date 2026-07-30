@@ -28,7 +28,7 @@ The library recognizes several common color formats.
 |---------|---------|-------------|
 | `RRGGBB` | `FF0000` | Standard RGB hexadecimal |
 | `AARRGGBB` | `80FF0000` | RGB with alpha |
-| \`\|cRRGGBB\` | \`\|cFF0000\` | ESO color tag |
+| `\|cRRGGBB` | `\|cFF0000` | ESO color tag |
 | RGB floats | `1, 0, 0` | Values between 0 and 1 |
 | RGB integers | `255, 0, 0` | Values between 0 and 255 (SF_Color only) |
 
