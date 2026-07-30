@@ -2,8 +2,8 @@
 
 Function|Description
 --|--
-sfutil.safeTable(tbl)|Return table or empty {}
-sfutil.safeClearTable(tbl)|Clear all entries safely
+sfutil.safeTable(tbl)|Return existing table or empty {}
+sfutil.safeClearTable(tbl)|Clear all entries safely without deleting the table
 sfutil.deepCopy(orig, seen)|Deep copy with circular reference protection
 sfutil.defaultMissing(saved, defaults)|Fill missing keys without overwriting
 sfutil.getSize(tbl)|Count keys (handles non-contiguous tables)
