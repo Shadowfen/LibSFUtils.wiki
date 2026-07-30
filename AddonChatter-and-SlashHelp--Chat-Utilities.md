@@ -10,6 +10,20 @@ ESO addons frequently need to:
 
 addonChatter centralizes these tasks so every addon does not need its own chat wrapper.
 
+## Recommended Usage
+
+Purpose | Function
+-- | --
+User-visible messages | systemMessage()
+Frequent developer tracing | d()
+Explicit debug messages | debugMsg()
+Turn debugging on | enableDebug()
+Turn debugging off | disableDebug()
+Toggle debugging | toggleDebug()
+Display command help | slashHelp()
+
+`addonChatter`is designed so debug statements can remain in addon code while having almost no cost when debugging is disabled.
+
 ---
 
 # `sfutil.addonChatter`
