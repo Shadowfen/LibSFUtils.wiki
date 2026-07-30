@@ -1,3 +1,14 @@
+# Why Use addonChatter?
+
+ESO addons frequently need to:
+
+- Print status messages.
+- Display debug information during development.
+- Provide slash command help.
+- Maintain consistent colors and formatting.
+
+addonChatter centralizes these tasks so every addon does not need its own chat wrapper.
+
 # `sfutil.addonChatter`
 
 `addonChatter` is a lightweight chat message and debug output helper for ESO addons.
@@ -85,7 +96,7 @@ Output:
 
 Displays a debug message if debugging is enabled.
 
-When debugging is disabled, the message is ignored.
+Debug messages are discarded without formatting or chat output.
 
 ### Syntax
 
@@ -336,9 +347,23 @@ This makes `addonChatter` suitable for addons where debug calls remain in produc
 
 ---
 
-### `addonChatter:slashHelp()`
+## `addonChatter:slashHelp()`
 
-#### Purpose
+### Typical Usage
+
+Most addons register a primary slash command:
+```text
+/myaddon
+```
+The command handler checks the requested subcommand:
+```text
+/myaddon help
+/myaddon reset
+/myaddon debug
+```
+When no valid command is supplied, display help using slashHelp().
+
+### Purpose
 
 `slashHelp()` displays a formatted list of addon slash commands in the ESO chat window.
 
