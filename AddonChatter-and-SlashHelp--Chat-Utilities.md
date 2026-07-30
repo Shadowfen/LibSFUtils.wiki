@@ -10,6 +10,8 @@ ESO addons frequently need to:
 
 addonChatter centralizes these tasks so every addon does not need its own chat wrapper.
 
+---
+
 # `sfutil.addonChatter`
 
 `addonChatter` is a lightweight chat message and debug output helper for ESO addons.
