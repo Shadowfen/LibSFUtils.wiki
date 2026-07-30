@@ -56,38 +56,51 @@ Output
 
 ## Function Utilities
 
-### `closure(callback, selfTable)`
+### `closure(callback, tblself, ...)`
 
-Creates a closure that permanently binds a table as the first parameter passed to a callback.
+Creates a closure that binds a callback function to a specific `self` table and optionally pre-binds one or more leading arguments.
 
-This is useful when passing object methods as callbacks while preserving the desired `self` value.
+The returned function behaves like a partially applied function. When it is called, the bound arguments are supplied first, followed by any arguments passed to the returned function.
+
+This is useful for:
+
+- Registering callbacks that require a specific object as `self`.
+- Creating event handlers with preconfigured arguments.
+- Implementing partial function application.
 
 #### Syntax
 
 ```lua
-local fn = sfutil.closure(callback, selfTable)
+local fn = sfutil.closure(callback, tblself, ...)
 ```
 
 #### Parameters
 
 | Parameter | Description |
-|----------|-------------|
-| `callback` | Function to invoke later. |
-| `selfTable` | Table passed as the first parameter to the callback. |
+|-----------|-------------|
+| `callback` | Function to invoke when the closure is called. |
+| `tblself` | Table passed as the first argument to `callback`. May be `nil` for normal functions. |
+| `...` | Optional arguments to bind to the callback. These are inserted before the arguments supplied when the returned function is called. |
 
 #### Returns
 
-A callable function.
-
-#### Example
+A function that calls:
 
 ```lua
-local callback = sfutil.closure(MyObject.Update, MyObject)
-
-callback(10, 20)
+callback(tblself, boundArgs..., runtimeArgs...)
 ```
 
-Internally this performs
+#### Examples
+
+#### Bind only `self`
+
+```lua
+local update = sfutil.closure(MyObject.Update, MyObject)
+
+update(10, 20)
+```
+
+Equivalent to:
 
 ```lua
 MyObject.Update(MyObject, 10, 20)
@@ -95,51 +108,44 @@ MyObject.Update(MyObject, 10, 20)
 
 ---
 
-### `WrapFunction()`
-
-Wraps an existing function so all future calls pass through a wrapper function.
-
-This is useful for:
-
-- debugging
-- profiling
-- logging
-- instrumentation
-- temporary hooks
-
-#### Syntax
-
-Global function
+#### Bind `self` and leading arguments
 
 ```lua
-sfutil.WrapFunction("FunctionName", wrapper)
+local addFive = sfutil.closure(MyObject.AddValue, MyObject, 5)
+
+addFive(10)
 ```
 
-Namespaced function
+Equivalent to:
 
 ```lua
-sfutil.WrapFunction(namespace, "FunctionName", wrapper)
+MyObject.AddValue(MyObject, 5, 10)
 ```
 
-#### Wrapper Signature
+---
+
+#### Bind a normal function
+
+`tblself` may be `nil` when binding a regular function.
 
 ```lua
-function wrapper(originalFunction, ...)
+local greet = sfutil.closure(print, nil, "Hello")
+
+greet("World")
 ```
 
-The wrapper receives the original function as its first argument and may call it or completely replace its behavior.
-
-#### Example
+Equivalent to:
 
 ```lua
-sfutil.WrapFunction("MyFunction",
-    function(original, ...)
-        d("Before")
-        local result = original(...)
-        d("After")
-        return result
-    end)
+print("Hello", "World")
 ```
+
+#### Notes
+
+- Bound arguments are supplied before any arguments provided when the returned function is invoked.
+- The callback is not executed until the returned function is called.
+- This function provides a simple form of **partial application**, allowing commonly used arguments to be fixed in advance.
+- Intended for Lua 5.1 compatibility and does not require `table.pack()`.
 
 ---
 
