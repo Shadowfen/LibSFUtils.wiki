@@ -45,8 +45,6 @@ Running
 # API Summary
 
 ## Constructors Comparison
-A comparison table would help.
-
 | Constructor     | One-shot | Periodic | Retries | Arguments |
 | --------------- | :------: | :------: | :-----: | :-------: |
 | `New()`         |     ✓    |          |         |     ✓     |
