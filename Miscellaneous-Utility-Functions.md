@@ -564,7 +564,17 @@ sfutil.systemMsg(prefix, "Settings loaded.")
 ---
 
 ## AddonChatter and SlashHelp Utilities
-`addonChatter` provides a complete lightweight messaging system for ESO addons.
+`addonChatter` provides a complete lightweight messaging to chat system for ESO addons.
+
+## Centralized Formatting
+
+All chat output uses the same:
+* Addon Identifier Prefix.
+* Normal color.
+* Debug color.
+* Formatting rules.
+
+This keeps addon messages consistent and easier to maintain.
 
 ### Main features:
 Feature | Function
