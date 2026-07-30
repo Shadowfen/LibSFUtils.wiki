@@ -727,8 +727,6 @@ end
 
 ---
 
----
-
 ## Notes
 
 - `slashHelp()` expects each command entry to contain at least two values.
