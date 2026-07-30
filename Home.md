@@ -7,20 +7,25 @@ and then use the variables and functions defined in here with your local variabl
 ```
 d(SF.bool2str(true))
 ```
-## Provides:
+## Some of the utilities included are:
 
-✓ String helpers<br>
-✓ Table helpers<br>
+✓ String manipulation and formatting<br>
+✓ Table utilities<br>
 ✓ Color utilities<br>
-✓ Logging<br>
-✓ Timers<br>
+✓ Logging and debugging helpers<br>
+✓ Timers and delayed callbacks<br>
 ✓ Hook management<br>
 ✓ Version checking<br>
+✓ Safe function execution<br>
 ✓ Safe callback execution<br>
-✓ Queues<br>
-✓ Convenience APIs<br>
+✓ Queue management<br>
+✓ Miscellaneous convenience functions<br>
+
+Most components are independent and can be used without learning the rest of the library.
 
 ---
+
+
 
 ## Strings
 
