@@ -128,7 +128,7 @@ Converts several hexadecimal formats into RGBA values.
 Supported inputs include:
 - `RRGGBB`
 - `AARRGGBB`
-- `\|cRRGGBB`
+- `|cRRGGBB`
 
 ```lua
 local r, g, b, a = SF.ConvertHexToRGBA("|c00FF00")
