@@ -2,7 +2,28 @@
 
 ## Overview
 
-**HookManager** is a centralized registry-based utility for efficiently managing multiple Elder Scrolls Online (ESO) API hooks. Instead of tracking individual hook variables scattered throughout your code, HookManager stores all hooks in a single manager instance, enabling powerful batch control and lifecycle management.
+`SFUtils.HookManager` is a lightweight registry for managing multiple **ESO API hooks** from a single object.
+
+Rather than tracking hook handles throughout your addon, `HookManager` stores each hook in a central registry, allowing you to enable, disable, retrieve, or remove hooks individually or as a group.
+
+Hooks created by `HookManager` remain permanently registered with the game just as the ESO hooks do.  ESO's hook APIs do not provide any mechanism to unregister or remove a hook once it has been installed.
+
+The HookManager-created hook wraps the hook function with an enable/disable capability. Enabling or disabling a hook simply determines whether its callback can execute.
+
+
+---
+
+## Features
+
+- Centralized hook registry
+- Unique hook identifiers
+- Pre-hooks
+- Post-hooks
+- Secure post-hooks
+- Enable or disable individual hooks
+- Enable or disable all hooks simultaneously
+- Toggle hook state without re-registering
+- Safe execution for secure hooks using `LibSFUtils.safeCall10`
 
 ### Key Benefits
 | Feature | Benefit |
@@ -12,9 +33,6 @@
 | **Safety** | Wraps callbacks with `sfutil.safeCall` to prevent UI-breaking errors |
 | **Identification** | Unique ID per hook for easy retrieval and manipulation |
 | **Centralized Tracking** | Single source of truth for all addon hooks |
-
-### Dependencies
-- Requires [LibSFUtils](./README.md) (accessed via global `SF` or `LibSFUtils`)
 
 ---
 
@@ -66,6 +84,7 @@ local uiHooks = HookManager:New("UI_Module")
 ```
 ## Hook Registration Methods
 All registration methods return a hook table object that represents the registered hook. All hooks are created with enabled = true by default.
+
 ### Pre-Hook
 Runs before the original function. Returning true from the callback cancels the original function execution.
 ```lua
