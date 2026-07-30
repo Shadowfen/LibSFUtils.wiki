@@ -385,8 +385,7 @@ end
 This makes it inexpensive to leave debug statements in production code.
 
 ---
-
-## `addonChatter:slashHelp()`
+## Slash Command Help
 
 ### Typical Usage
 
