@@ -40,7 +40,7 @@ For example:
 |---------|---------|
 | [Addon Chatter & Slash Help](https://github.com/Shadowfen/LibSFUtils/wiki/AddonChatter-and-SlashHelp--Chat-Utilities) | Centralize addon chat message and commands |
 | [Predefined Colors](https://github.com/Shadowfen/LibSFUtils/wiki/Predefined-Colors) | Predefine commonly used colors to prevent extraneous processing |
-| [Miscellaneous Utility Functions](https://github.com/Shadowfen/LibSFUtils/wiki/Miscellaneous-Utility-Functions) |
+| [Miscellaneous Utility Functions](https://github.com/Shadowfen/LibSFUtils/wiki/Miscellaneous-Utility-Functions) | Functions to simplify common Lua tasks |
 | [String utilities](https://github.com/Shadowfen/LibSFUtils/wiki/SFUtils_Strings) | Formatting and text manipulation |
 | [Color utilities](https://github.com/Shadowfen/LibSFUtils/wiki/SFUtils_Color) | Color creation; text and icon colorization |
 | [Table utilities](https://github.com/Shadowfen/LibSFUtils/wiki/SFUtils_Tables) | Searching, copying, and merging tables |
