@@ -8,13 +8,13 @@ sfutil.dstr(delim, ...)|Concatenation with delimiter between elements
 sfutil.str1(...)|Legacy version (prefer sfutil.str)
 sfutil.lstr1(...)|Legacy version (prefer sfutil.lstr)
 
-#### Features:
+#### String Features:
+* Numbers → tostring() (or GetString() for lstr)
+* Tables → Recursively expanded (keys + values)
+* nil → "(nil)"
+* Functions → Ignored (not executed)
+* Circular references → "<cycle>"
 
-Numbers → tostring() (or GetString() for lstr)<br>
-Tables → Recursively expanded (keys + values)<br>
-nil → "(nil)"<br>
-Functions → Ignored (not executed)<br>
-Circular references → "<cycle>"<br>
 ```lua
 -- Basic concatenation
 local msg = sfutil.str("Hello", " ", "World")
