@@ -26,7 +26,7 @@ Display command help | slashHelp()
 
 ---
 
-# `sfutil.addonChatter`
+## `sfutil.addonChatter`
 
 `addonChatter` is a lightweight chat message and debug output helper for ESO addons.
 
