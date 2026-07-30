@@ -38,13 +38,13 @@ For example:
 
 | Module | Purpose |
 |---------|---------|
-| String utilities | Formatting and text manipulation |
-| Color utilities | Color creation; text and icon colorization |
-| Table utilities | Searching, copying, and merging tables |
-| `Logger` | Debug and diagnostic output |
-| `EventManager` | Centralized management of ESO events |
-| `CallLater` | Delayed and periodic timers |
-| `HookManager` | Centralized management of ESO hooks |
+| [String utilities](https://github.com/Shadowfen/LibSFUtils/wiki/SFUtils_Strings) | Formatting and text manipulation |
+| [Color utilities](https://github.com/Shadowfen/LibSFUtils/wiki/SFUtils_Color) | Color creation; text and icon colorization |
+| [Table utilities](https://github.com/Shadowfen/LibSFUtils/wiki/SFUtils_Tables) | Searching, copying, and merging tables |
+|[ `Logger`](https://github.com/Shadowfen/LibSFUtils/wiki/SFUtils_Logger) | Debug and diagnostic output |
+| [`EventManager`](https://github.com/Shadowfen/LibSFUtils/wiki/SFUtils_Events) | Centralized management of ESO events |
+| [`CallLater`](https://github.com/Shadowfen/LibSFUtils/wiki/SFUtils_CallLater) | Delayed and periodic timers |
+| [`HookManager`](https://github.com/Shadowfen/LibSFUtils/wiki/SFUtils_HookManager) | Centralized management of ESO hooks |
 | `VersionChecker` | Compare addon versions and compatibility |
 | `Queue` | FIFO queue implementation |
 | `TimedQueue` | Queue with delayed processing |
