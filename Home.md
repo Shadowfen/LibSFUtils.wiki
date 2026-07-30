@@ -9,16 +9,16 @@ d(SF.bool2str(true))
 ```
 ## Provides:
 
-✓ String helpers
-✓ Table helpers
-✓ Color utilities
-✓ Logging
-✓ Timers
-✓ Hook management
-✓ Version checking
-✓ Safe callback execution
-✓ Queues
-✓ Convenience APIs
+✓ String helpers<br>
+✓ Table helpers<br>
+✓ Color utilities<br>
+✓ Logging<br>
+✓ Timers<br>
+✓ Hook management<br>
+✓ Version checking<br>
+✓ Safe callback execution<br>
+✓ Queues<br>
+✓ Convenience APIs<br>
 
 ## Strings
 
