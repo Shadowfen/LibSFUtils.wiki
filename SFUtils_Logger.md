@@ -86,8 +86,11 @@ Example:
 [MyAddon] INFO: Configuration loaded
 [MyAddon] DEBUG: Processing item 12345
 ```
+
 The print implementation has its own enabled-state checks, so it can also be used as a standalone logger implementation.
+
 ----
+
 # Logger State
 The logger has two independent controls.
 ## Normal Logging
