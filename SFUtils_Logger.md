@@ -313,6 +313,7 @@ end
 ```
 The actual logger does not have to be created at the point where the functions are defined.
 This removes an otherwise unnecessary load-order dependency.
+
 ----
 
 # Performance Considerations
