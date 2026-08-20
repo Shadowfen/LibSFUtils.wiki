@@ -54,7 +54,7 @@ This is especially useful for:
 - Building diagnostic data
 - Multi-step debugging code
 ----
-#Logger Backends
+# Logger Backends
 ```
 SF.Createlogger()
 ```
@@ -69,7 +69,7 @@ SF.Createlogger()
                 v             v
         LibDebugLogger    printDebug
 ```
-##LibDebugLogger
+## LibDebugLogger
 When `LibDebugLogger` is available
 ```lua
 logger = LibDebugLogger:Create(addonName)
