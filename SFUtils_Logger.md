@@ -56,7 +56,7 @@ This is especially useful for:
 ----
 # Logger Backends
 ```
-SF.Createlogger()
+sfutil.Createlogger()
 ```
  automatically selects the available backend.
 ```
@@ -159,7 +159,7 @@ The logger initially has DEBUG logging disabled.
 
 ----
 
-# `SF.SafeLoggerFunction()`
+# `sfutil.SafeLoggerFunction()`
 ```lua
 local Logger =
     SF.SafeLoggerFunction(namespace, loggervar, addonname)
@@ -185,7 +185,7 @@ local Logger, logDebug, logWouldDebug =
 
 ----
 
-# `SF.SafeLogger()`
+# `sfutil.SafeLogger()`
 ```lua
 local logger =
     SF.SafeLogger(namespace, loggervar, addonname)
@@ -213,7 +213,7 @@ For large addons where logger initialization order is a concern, prefer `InitSaf
 
 ----
 
-# `SF.Createlogger()`
+# `sfutil.Createlogger()`
 ```lua
 local logger = SF.Createlogger(addonName)
 ```
@@ -227,7 +227,7 @@ logger.SFenableDebug == false
 
 ----
 
-# `SF.CreateNilLogger()`
+# `sfutil.CreateNilLogger()`
 ```lua
 local logger = SF.CreateNilLogger(addonName)
 ```
