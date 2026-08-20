@@ -23,7 +23,9 @@ For most addons, use `InitSafeLogger()`:
 
 ```lua
 local Logger, logDebug, logWouldDebug =
-    SF.InitSafeLogger(MyAddon, "logger", MyAddon.name)</code></pre><p>This creates three local functions:</p>
+    SF.InitSafeLogger(MyAddon, "logger", MyAddon.name)
+```
+This creates three local functions:
 Function | Purpose
 -- | --
 Logger() | Returns the addon's logger instance
