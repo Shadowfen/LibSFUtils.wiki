@@ -1,4 +1,4 @@
-#Logging-related functions (version 77)
+# Logging-related functions (version 77)
 
 `SFUtils_Logger` provides a small logging abstraction for ESO addons.
 
