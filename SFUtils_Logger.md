@@ -37,14 +37,14 @@ The primary purpose of `logWouldDebug()` is to prevent expensive operations that
 Avoid:
 ```lua
 local details = SF.tblstr(largeTable)
-logDebug("Current state: &lt;&lt;1&gt;&gt;", details)
+logDebug("Current state:<<1>>", details)
 ```
 because `SF.tblstr()` executes even when DEBUG logging is disabled.
 Instead use:
 ```lua
 if logWouldDebug() then
     local details = SF.tblstr(largeTable)
-    logDebug("Current state: &lt;&lt;1&gt;&gt;", details)
+    logDebug("Current state: <<1>>", details)
 end
 ```
 This is especially useful for:
@@ -266,7 +266,7 @@ Use `logWouldDebug()` when preparing the debug message requires significant work
 ```lua
 if logWouldDebug() then
     local state = BuildDebugState()
-    logDebug("Current state: &lt;&lt;1&gt;&gt;", state)
+    logDebug("Current state: <<1>>", state)
 end
 ```
 This provides a clean separation:
@@ -308,7 +308,7 @@ Other files can then use the functions without explicitly creating the logger:
 local logDebug = MyAddon.logDebug
 
 function MyAddon:ProcessItem(item)
-    logDebug("Processing item &lt;&lt;1&gt;&gt;", item.id)
+    logDebug("Processing item <<1>>", item.id)
 end
 ```
 The actual logger does not have to be created at the point where the functions are defined.
@@ -321,13 +321,13 @@ This removes an otherwise unnecessary load-order dependency.
 The logger functions are designed so that disabled DEBUG logging does not perform the formatting work required to produce the message.
 For example:
 ```lua
-logDebug("Large diagnostic string: &lt;&lt;1&gt;&gt;", expensiveValue
+logDebug("Large diagnostic string: <<1>>", expensiveValue
 ```
 will return before formatting when DEBUG logging is disabled.
 However, Lua evaluates function arguments **before** entering `logDebug()`.
 Therefore this:
 ```lua
-logDebug("State: &lt;&lt;1&gt;&gt;", BuildExpensiveState())
+logDebug("State: <<1>>", BuildExpensiveState())
 ```
 still executes:
 ```lua
@@ -337,7 +337,7 @@ even when DEBUG logging is disabled.
 Use:
 ```lua
 if logWouldDebug() then
-    logDebug("State: &lt;&lt;1&gt;&gt;", BuildExpensiveState())
+    logDebug("State: <<1>>", BuildExpensiveState())
 end
 ```
 when argument construction is expensive.
@@ -360,13 +360,13 @@ Logger():Info("Normal informational message")
 ```
 for normal logging,
 ```lua
-logDebug("Debug message &lt;&lt;1&gt;&gt;", value)
+logDebug("Debug message <<1>>", value)
 ```
 for DEBUG logging, and:
 ```lua
 if logWouldDebug() then
     local diagnostic = BuildExpensiveDiagnosticData()
-    logDebug("Diagnostic data: &lt;&lt;1&gt;&gt;", diagnostic)
+    logDebug("Diagnostic data: <<1>>", diagnostic)
 end
 ```
 when expensive work should only be performed while DEBUG logging is active.
