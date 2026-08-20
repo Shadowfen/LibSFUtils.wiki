@@ -116,7 +116,9 @@ Only then will:
 logger:Debug("...")
 ```
 produce output.
+
 ----
+
 # `logger:SetEnabled()`
 ```lua
 logger:SetEnabled(true)
@@ -134,7 +136,9 @@ logger:Info("Not displayed")
 ```
 Re-enable it with:
 `logger:SetEnabled(true)`
+
 ----
+
 # `logger:SetDebug()`
 ```lua
 logger:SetDebug(true)
@@ -152,7 +156,9 @@ logger:SetDebug(true)
 logger:Debug("Displayed")
 ```
 The logger initially has DEBUG logging disabled.
+
 ----
+
 # `SF.SafeLoggerFunction()`
 ```lua
 local Logger =
@@ -176,7 +182,9 @@ If an addon also wants `logDebug()` and `logWouldDebug()`, prefer:
 local Logger, logDebug, logWouldDebug =
     SF.InitSafeLogger(MyAddon, "logger", MyAddon.name)
 ```
+
 ----
+
 # `SF.SafeLogger()`
 ```lua
 local logger =
@@ -202,7 +210,9 @@ local logger2 =
 assert(logger1 == logger2)
 ```
 For large addons where logger initialization order is a concern, prefer `InitSafeLogger()`.
+
 ----
+
 # `SF.Createlogger()`
 ```lua
 local logger = SF.Createlogger(addonName)
@@ -214,7 +224,9 @@ The newly created logger starts with DEBUG logging disabled.
 logger.SFenableDebug == false
 ```
 `SafeLogger()` and `SafeLoggerFunction()` enable normal logging after creating the logger.
+
 ----
+
 # `SF.CreateNilLogger()`
 ```lua
 local logger = SF.CreateNilLogger(addonName)
@@ -229,7 +241,9 @@ logger:Debug(...)
 ```
 but all operations are no-ops.
 This allows logging implementations to be replaced without requiring callers to test whether logging is available.
+
 ----
+
 # Recommended Pattern
 For a typical addon:
 ```lua
@@ -271,7 +285,9 @@ Debug logging
           |
           +-- guard expensive debug-only work
 ```
+
 ----
+
 # File Load Order
 `InitSafeLogger()` is specifically useful when an addon consists of many Lua files.
 A common pattern is to initialize the logging functions in an early file:
@@ -298,7 +314,9 @@ end
 The actual logger does not have to be created at the point where the functions are defined.
 This removes an otherwise unnecessary load-order dependency.
 ----
+
 # Performance Considerations
+
 The logger functions are designed so that disabled DEBUG logging does not perform the formatting work required to produce the message.
 For example:
 ```lua
@@ -326,7 +344,9 @@ This distinction is important:`logDebug(...)`
     prevents logger/message formatting
 whereas:`logWouldDebug()`
     prevents expensive caller-side work
+
 ----
+
 # Summary
 For new addon code, the recommended pattern is:
 ```lua
